@@ -1,0 +1,5 @@
+trusted-node-profile: thesis-lab-worker2
+tee-type: SIM-TEE
+runtime: kind-containerd
+kubernetes-node: confidential-worker
+policy-version: v1

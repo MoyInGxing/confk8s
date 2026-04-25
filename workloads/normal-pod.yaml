@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: normal-pod
+  labels:
+    app: normal-demo
+spec:
+  nodeSelector:
+    thesis.nankai/node-role: normal
+  containers:
+    - name: normal
+      image: registry.k8s.io/pause:3.10
+      imagePullPolicy: IfNotPresent

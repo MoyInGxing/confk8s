@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: confidential-pod
+  labels:
+    app: confidential-demo
+spec:
+  nodeSelector:
+    thesis.nankai/confidential: "true"
+    thesis.nankai/attested: "true"
+  tolerations:
+    - key: "thesis.nankai/confidential"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+  containers:
+    - name: confidential
+      image: registry.k8s.io/pause:3.10
+      imagePullPolicy: IfNotPresent
