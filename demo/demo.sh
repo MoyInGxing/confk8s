@@ -14,6 +14,9 @@ echo "  bash demo/demo.sh attest-fail"
 echo "  bash demo/demo.sh mixed"
 echo "  bash demo/demo.sh isolation"
 echo "  bash demo/demo.sh health"
+echo "  bash demo/demo.sh tenant"
+echo "  bash demo/demo.sh workload"
+echo "  bash demo/demo.sh secret"
 echo
 
 CASE="${1:-full}"
@@ -39,6 +42,18 @@ case "$CASE" in
     ;;
   health)
     bash demo/06_health_check_demo.sh
+    ;;
+
+  tenant)
+    bash demo/07_tenant_isolation_demo.sh
+    ;;
+
+  workload)
+    bash demo/08_workload_template_demo.sh
+    ;;
+
+  secret)
+    bash demo/09_secret_delivery_demo.sh
     ;;
   *)
     echo "Unknown demo: $CASE"

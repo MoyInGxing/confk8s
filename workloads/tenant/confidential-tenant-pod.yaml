@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: confidential-tenant-pod
+  namespace: tenant-confidential
+  labels:
+    app: confidential-tenant-demo
+    thesis.nankai/workload-type: confidential
+    thesis.nankai/tenant: tenant-confidential
+spec:
+  serviceAccountName: confidential-tenant-sa
+  nodeSelector:
+    thesis.nankai/confidential: "true"
+    thesis.nankai/attested: "true"
+  tolerations:
+    - key: "thesis.nankai/confidential"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+  containers:
+    - name: confidential
+      image: registry.k8s.io/pause:3.10
+      imagePullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: "10m"
+          memory: "16Mi"
+        limits:
+          cpu: "50m"
+          memory: "64Mi"

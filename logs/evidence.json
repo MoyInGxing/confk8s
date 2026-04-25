@@ -2,9 +2,9 @@
   "nodeName": "thesis-lab-worker2",
   "teeType": "SIM-TEE",
   "agentVersion": "v1.0",
-  "nonce": "9ee20a84ac0f9c3a93a0b0f282f3c299",
-  "timestamp": "2026-04-25T17:05:00.612987Z",
+  "nonce": "09722c84c59f70da9560c7190b856f89",
+  "timestamp": "2026-04-25T17:30:23.702933Z",
   "measurement": "125a28adba43acfefac931cce9008536f0fc0d3c73fffb12cf75f91896ae57eb",
   "quoteType": "SIMULATED-HMAC-QUOTE",
-  "signature": "6d96a04a44da5442e93306759b81bc58f0aaa37564d32962efab926dac622090"
+  "signature": "f5e09ee3203821f1625958c55282b38bf015a7e8df6790d51b450373b369d6af"
 }

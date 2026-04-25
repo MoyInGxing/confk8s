@@ -1,22 +1,42 @@
 # confk8s
 
-本科毕设模拟原型：基于 kind 三节点集群实现“机密节点池 + 模拟远程证明 + 可信调度”。
+`confk8s` 是一个用于本科毕业设计的轻量级机密 Kubernetes 模拟原型系统。
 
-## 核心流程
+本项目基于单机 `kind` 三节点 Kubernetes 集群，模拟实现以下能力：
 
-1. 初始化普通节点与机密节点。
-2. 机密节点初始 `thesis.nankai/attested=false`。
-3. 机密 Pod 要求 `confidential=true` 且 `attested=true`。
-4. 证明前，机密 Pod Pending。
-5. 模拟远程证明通过后，系统将机密节点标记为 `attested=true`。
-6. 机密 Pod 成功调度到机密节点。
+- 普通节点池与机密节点池管理；
+- 节点级模拟远程证明；
+- 远程证明结果与 Kubernetes 节点可信标签联动；
+- 普通工作负载与机密工作负载混合部署；
+- 多租户 Namespace 隔离；
+- 工作负载模板化部署；
+- 机密 Secret 安全投递模拟；
+- 多种 Demo 场景演示。
 
-## 常用命令
+> 注意：当前版本是基于 `kind` 的模拟原型，不是真实 TEE / OpenStack / 机密虚拟机环境。  
+> 本项目重点验证“机密节点池 + 模拟远程证明 + 可信调度 + 多租户隔离 + Secret 安全投递”的控制逻辑。
 
-```bash
-bash scripts/init_nodes.sh
-kubectl apply -f workloads/normal-pod.yaml
-kubectl apply -f workloads/confidential-pod.yaml
-bash scripts/run_attestation.sh
-bash demo/demo.sh
-bash scripts/status.sh
+---
+
+## 1. 项目目标
+
+本项目模拟一个机密 Kubernetes 原型平台，核心目标是打通如下链路：
+
+```text
+节点池初始化
+  ↓
+普通节点 / 机密节点划分
+  ↓
+机密节点默认 attested=false
+  ↓
+模拟远程证明生成 evidence
+  ↓
+verifier 校验证明材料
+  ↓
+证明通过后更新节点标签 attested=true
+  ↓
+机密工作负载只能调度到已证明机密节点
+  ↓
+普通工作负载与机密工作负载混部运行
+  ↓
+多租户隔离与机密 Secret 安全投递

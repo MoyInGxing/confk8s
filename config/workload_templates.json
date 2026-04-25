@@ -1,0 +1,55 @@
+{
+  "templates": {
+    "normal": {
+      "description": "默认命名空间中的普通工作负载，调度到普通节点池",
+      "namespace": "default",
+      "podName": "normal-pod",
+      "manifest": "workloads/normal-pod.yaml",
+      "expectedNode": "thesis-lab-worker"
+    },
+    "confidential": {
+      "description": "默认命名空间中的机密工作负载，要求机密节点且 attested=true",
+      "namespace": "default",
+      "podName": "confidential-pod",
+      "manifest": "workloads/confidential-pod.yaml",
+      "expectedNode": "thesis-lab-worker2",
+      "requiresAttestation": true
+    },
+    "tenant-normal": {
+      "description": "普通租户工作负载，运行于 tenant-normal namespace 和普通节点池",
+      "namespace": "tenant-normal",
+      "podName": "normal-tenant-pod",
+      "manifest": "workloads/tenant/normal-tenant-pod.yaml",
+      "expectedNode": "thesis-lab-worker",
+      "requiresTenant": true
+    },
+    "tenant-confidential": {
+      "description": "机密租户工作负载，运行于 tenant-confidential namespace 和已证明机密节点池",
+      "namespace": "tenant-confidential",
+      "podName": "confidential-tenant-pod",
+      "manifest": "workloads/tenant/confidential-tenant-pod.yaml",
+      "expectedNode": "thesis-lab-worker2",
+      "requiresTenant": true,
+      "requiresAttestation": true
+    },
+    "secret-confidential": {
+      "description": "机密 Secret 安全投递工作负载，挂载 confidential-secret",
+      "namespace": "tenant-confidential",
+      "podName": "confidential-secret-consumer",
+      "manifest": "workloads/secret/confidential-secret-consumer.yaml",
+      "expectedNode": "thesis-lab-worker2",
+      "requiresTenant": true,
+      "requiresSecret": true,
+      "requiresAttestation": true
+    },
+    "secret-illegal-normal": {
+      "description": "普通租户非法 Secret 挂载测试，预期无法正常启动",
+      "namespace": "tenant-normal",
+      "podName": "normal-illegal-secret-pod",
+      "manifest": "workloads/secret/normal-illegal-secret-pod.yaml",
+      "expectedNode": "thesis-lab-worker",
+      "requiresTenant": true,
+      "expectedFailure": true
+    }
+  }
+}
