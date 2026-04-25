@@ -1,0 +1,50 @@
+{
+  "labelPrefix": "thesis.nankai",
+  "nodePools": [
+    {
+      "name": "normal-pool",
+      "type": "normal",
+      "description": "普通节点池，用于运行非敏感工作负载",
+      "nodes": [
+        "thesis-lab-worker"
+      ],
+      "labels": {
+        "thesis.nankai/node-role": "normal",
+        "thesis.nankai/node-pool": "normal-pool"
+      },
+      "initialLabels": {},
+      "taints": [],
+      "removeTaints": [
+        {
+          "key": "thesis.nankai/confidential",
+          "effect": "NoSchedule"
+        }
+      ]
+    },
+    {
+      "name": "confidential-pool",
+      "type": "confidential",
+      "description": "机密节点池，用于运行通过证明后的机密工作负载",
+      "nodes": [
+        "thesis-lab-worker2"
+      ],
+      "labels": {
+        "thesis.nankai/node-role": "confidential",
+        "thesis.nankai/node-pool": "confidential-pool",
+        "thesis.nankai/confidential": "true",
+        "thesis.nankai/tee": "SIM-TEE"
+      },
+      "initialLabels": {
+        "thesis.nankai/attested": "false"
+      },
+      "taints": [
+        {
+          "key": "thesis.nankai/confidential",
+          "value": "true",
+          "effect": "NoSchedule"
+        }
+      ],
+      "removeTaints": []
+    }
+  ]
+}

@@ -4,44 +4,44 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+echo "confk8s demo launcher"
 echo
-echo "========== [0] Clean old pods =========="
-kubectl delete pod normal-pod confidential-pod --ignore-not-found=true
+echo "Usage:"
+echo "  bash demo/demo.sh full"
+echo "  bash demo/demo.sh nodepool"
+echo "  bash demo/demo.sh attest-success"
+echo "  bash demo/demo.sh attest-fail"
+echo "  bash demo/demo.sh mixed"
+echo "  bash demo/demo.sh isolation"
+echo "  bash demo/demo.sh health"
+echo
 
-echo
-echo "========== [1] Initialize nodes =========="
-bash scripts/init_nodes.sh
+CASE="${1:-full}"
 
-echo
-echo "========== [2] Deploy normal pod =========="
-kubectl apply -f workloads/normal-pod.yaml
-kubectl wait --for=condition=Ready pod/normal-pod --timeout=60s || true
-kubectl get pods -o wide
-
-echo
-echo "========== [3] Deploy confidential pod before attestation =========="
-kubectl apply -f workloads/confidential-pod.yaml
-sleep 5
-kubectl get pods -o wide
-echo
-echo "[Expected] confidential-pod should be Pending because attested=false"
-kubectl describe pod confidential-pod | tail -25 || true
-
-echo
-echo "========== [4] Run simulated remote attestation =========="
-bash scripts/run_attestation.sh
-
-echo
-echo "========== [5] Recreate confidential pod after attestation =========="
-kubectl delete pod confidential-pod --ignore-not-found=true
-kubectl apply -f workloads/confidential-pod.yaml
-kubectl wait --for=condition=Ready pod/confidential-pod --timeout=60s || true
-
-echo
-echo "========== [6] Final status =========="
-kubectl get nodes --show-labels
-echo
-kubectl get pods -o wide
-
-echo
-echo "[OK] Demo finished."
+case "$CASE" in
+  full)
+    bash demo/00_full_demo.sh
+    ;;
+  nodepool)
+    bash demo/01_nodepool_demo.sh
+    ;;
+  attest-success)
+    bash demo/02_attestation_success_demo.sh
+    ;;
+  attest-fail)
+    bash demo/03_attestation_failure_demo.sh
+    ;;
+  mixed)
+    bash demo/04_mixed_workload_demo.sh
+    ;;
+  isolation)
+    bash demo/05_isolation_demo.sh
+    ;;
+  health)
+    bash demo/06_health_check_demo.sh
+    ;;
+  *)
+    echo "Unknown demo: $CASE"
+    exit 1
+    ;;
+esac

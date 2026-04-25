@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
-
-CONF_NODE="${CONF_NODE:-thesis-lab-worker2}"
+source "$(dirname "$0")/../lib/common.sh"
 
 kubectl label node "$CONF_NODE" thesis.nankai/attested=false --overwrite
 kubectl annotate node "$CONF_NODE" thesis.nankai/attestation-result=reset --overwrite
