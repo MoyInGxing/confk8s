@@ -1,0 +1,10 @@
+{
+  "allowedNode": "thesis-lab-worker2",
+  "expectedTeeType": "SIM-TEE",
+  "expectedAgentVersion": "v1.0",
+  "baselineFile": "config/baseline.txt",
+  "expectedMeasurement": "125a28adba43acfefac931cce9008536f0fc0d3c73fffb12cf75f91896ae57eb",
+  "secretFile": "config/attestor_secret.txt",
+  "maxEvidenceAgeSeconds": 300,
+  "createdAt": "2026-04-25T15:39:48.674128+00:00"
+}
